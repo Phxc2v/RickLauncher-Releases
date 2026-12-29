@@ -1,10 +1,10 @@
 # RickLauncher
 
-**Latest version: 2.5.0** · [⬇ Download the latest release](https://github.com/Phxc2v/RickLauncher-Releases/releases/latest) · [English](#english) · [Русский](#русский)
+**Latest version: 2.5.9** · [⬇ Download the latest release](https://github.com/Phxc2v/RickLauncher-Releases/releases/latest) · [English](#english) · [Русский](#русский)
 
 > This repository hosts the **public releases** of RickLauncher — the installer, the archive and the changelog. The source code lives in a separate private repository.
 >
-> Two downloads, same contents: `RickLauncher-Setup-v2.5.0.exe` for a first install (per-user, no admin rights), or `RickLauncher-v2.5.0.zip` to unpack anywhere. What changed: [CHANGELOG.en.md](CHANGELOG.en.md) / [CHANGELOG.ru.md](CHANGELOG.ru.md) — the full list of everything in 2.4.0: [CHANGELOG-2.4.0-full.en.md](CHANGELOG-2.4.0-full.en.md) / [CHANGELOG-2.4.0-full.ru.md](CHANGELOG-2.4.0-full.ru.md).
+> Two downloads, same contents: `RickLauncher-Setup-v2.5.9.exe` for a first install (per-user, no admin rights), or `RickLauncher-v2.5.9.zip` to unpack anywhere. What changed: [CHANGELOG.en.md](CHANGELOG.en.md) / [CHANGELOG.ru.md](CHANGELOG.ru.md) — the full list of everything in 2.4.0: [CHANGELOG-2.4.0-full.en.md](CHANGELOG-2.4.0-full.en.md) / [CHANGELOG-2.4.0-full.ru.md](CHANGELOG-2.4.0-full.ru.md).
 
 ---
 
@@ -125,6 +125,17 @@ runs** — the game's folder stays as it was. Close the launcher and everything 
   error box on the loading screen and carries on — while the mod does nothing at all. The launcher says so
   before the launch and, when the mod came from a pack, offers to reinstall **just that mod**.
 
+### Mod auto-tests
+
+A bot plays with your mods: it starts a new campaign, travels the map, fights, walks the town, trades,
+talks, saves and loads — and at the end the launcher shows which steps passed and which did not, with
+screenshots, and which mod is to blame if the game crashed or did not load a mod. There is a quick check
+of a couple of minutes, big sets for the night and a test of your own built from single steps. For the
+author of the mod to blame, the launcher puts together an archive with a report in English.
+
+Auto-tests are a separate paid feature: a test starts with the key from the post for subscribers on
+Boosty. Everything else in the launcher is free.
+
 ### Shaders
 
 Big graphical sets stutter badly on the first run: the game is preparing shaders while you play. The
@@ -140,7 +151,7 @@ build takes and the more memory it needs.
 
 ### Small things that help
 
-- **An illustrated manual inside the launcher** — the "Help" button. No internet needed. Each chapter is a
+- **An illustrated manual inside the launcher** — the "Help" button, or F1 in any window: the manual opens right on the section about that window. No internet needed. Each chapter is a
   picture of the window with numbered circles: hover over a circle to see what that button does.
 - **Six languages** — Russian, English, French, Turkish, Chinese simplified and traditional. You can add
   your own. On the first run the launcher asks which one to speak to you in.
@@ -225,7 +236,7 @@ usable throughout.
 ## Donate
 
 The launcher is free and will stay free. Donating unlocks nothing and changes nothing — but hosting the
-releases and the backup download server come out of our own pocket.
+releases and the backup download server come out of our own pocket. The only paid thing in the launcher is one separate feature — mod auto-tests, by a Boosty subscriber key.
 
 - By card, in a browser: https://web.tribute.tg/d/Owd
 - The same page inside Telegram: https://t.me/tribute/app?startapp=dOwd
@@ -356,6 +367,17 @@ RickLauncher берёт это на себя. Ваши моды лежат в е
   окно с ошибкой на загрузке и пойдёт дальше — а мод не будет делать ничего. Лаунчер говорит об этом перед
   запуском и, если мод пришёл из сборки, предлагает переустановить **только его**.
 
+### Автотесты модов
+
+Бот сам играет с вашими модами: начинает новую кампанию, ездит по карте, дерётся, ходит по городу,
+торгует, разговаривает, сохраняется и загружается — а лаунчер в конце показывает, какие шаги прошли,
+какие нет, со скриншотами, и какой мод виноват, если игра упала или не загрузила мод. Есть быстрая
+проверка на пару минут, большие наборы на ночь и свой тест, собранный из отдельных шагов. Для автора
+виноватого мода лаунчер собирает архив с отчётом на английском.
+
+Автотесты — отдельная платная функция: тест запускается по ключу из поста для подписчиков на Boosty.
+Всё остальное в лаунчере бесплатно.
+
 ### Шейдеры
 
 Крупные графические сборки при первом запуске подолгу «подвисают» — игра готовит шейдеры прямо во время
@@ -371,7 +393,8 @@ RickLauncher берёт это на себя. Ваши моды лежат в е
 
 ### Мелочи, которые заметно облегчают жизнь
 
-- **Руководство с картинками прямо в лаунчере** — кнопка «Помощь». Интернет не нужен. Каждый раздел это
+- **Руководство с картинками прямо в лаунчере** — кнопка «Помощь» или F1 в любом окне: руководство
+  откроется сразу на разделе про это окно. Интернет не нужен. Каждый раздел это
   снимок окна с пронумерованными кружками: наведите на кружок и увидите, что делает эта кнопка.
 - **Шесть языков** — русский, английский, французский, турецкий, китайский упрощённый и традиционный.
   Можно добавить свой. При первом запуске лаунчер сам спросит, на каком языке с вами говорить.
@@ -452,7 +475,8 @@ RickLauncher берёт это на себя. Ваши моды лежат в е
 ## Донат
 
 Лаунчер бесплатный и таким останется. Донат ничего не открывает и ни на что не влияет — но хостинг
-релизов и запасной сервер для загрузок оплачиваются из своего кармана.
+релизов и запасной сервер для загрузок оплачиваются из своего кармана. Платная в лаунчере только
+одна отдельная функция — автотесты модов, по ключу подписчика Boosty.
 
 - Оплата картой в браузере: https://web.tribute.tg/d/Owd
 - То же самое внутри Telegram: https://t.me/tribute/app?startapp=dOwd
