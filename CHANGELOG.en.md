@@ -1,6 +1,161 @@
-# What's new in RickLauncher
+﻿# What's new in RickLauncher
 
 > Plain-language notes on what changed in each version.
+
+## 2.5.9
+
+- 📰 **The journal card comes back as soon as a new issue is out.** If you put the journal card away with the cross, it reappears on the main screen when the next issue is published. Before, the launcher looked for new issues once a day and only at start-up, so a new issue could stay hidden until the next day — and in a launcher that was never closed it did not appear at all. Now it also checks while the launcher stays open.
+- ❓ **F1 opens the manual on what is on your screen.** Press F1 in any window of the launcher or the pack editor and the manual opens right on the page about that window: the mods window, auto-tests, or the settings tab that is open. The Help entry in the menu still opens the manual at the start.
+- 🤖 **Mod auto-tests: a bot plays with your mods and shows what broke.** "Menu" → "Mod packs" → "Mod auto-tests", or the "Auto-test" button of a profile. The launcher starts the game with the profile's mods, and the bot plays the campaign for you: starts a new game, travels the map, fights, walks the town, trades, talks, saves and loads. At the end you get the result of every step with screenshots, and if the game crashed or did not load a mod — who is to blame. The result has one of three colours: green — everything passed, yellow — no crashes, but some steps were not checked (the reason is next to them), red — the game crashed, showed a shader error (the test closes its window itself and says at which step and in which scene it was) or a mod's error gets in the way of playing. There are two red cards with different pictures: "The game crashed" or "A mod crashes the game" is a critical failure (in the second case the test caught the error and went on, but in normal play the game crashes there); "The game did not crash, but a mod broke part of it" names the mod and what does not work because of it. One mod error is one red step, not every step it got in the way of. For the big mods (Europe 1700, Europe 1100, The Old Realms, Realm of Thrones, The Age of Men) the test has settings of their own. There is a quick check of a couple of minutes, the main "everything in one game", sets of checks for the night and long walks of one and three years. You do not need to sit next to it; with "Run hidden" on, the game is minimized at once and leaves the mouse and keyboard alone while you work in other programs; "Stop the test" closes the game at once, and the "Play myself" button in the game hands it over to you.
+- 🧩 **A test of your own from single steps, and a report for the mod's author.** You can build a test from steps (a battle, the town, a tournament, waiting days…) — it appears at the top of the list. The window remembers the run settings (game speed, window, sound, hang watch) for every check. After a run where a mod is to blame, the launcher offers to put together a folder and an archive for its author — in English, with what is needed to look into it.
+- 🔑 **Auto-tests are a separate paid feature, by a Boosty subscriber key.** The launcher itself is free and stays free; looking through the checks and setting up a run work without a key. The window shows until when the key is valid; when it runs out, a new one is in the post for subscribers.
+- 🔄 **When a mod closes the game itself, the auto-test starts once more.** Some mods ask for a restart on their first start, and the button of their window closes the game (RTS Camera Universal does this). It is not a crash: the launcher starts the same check once more by itself and says so in the window. Once only.
+- 🔌 **«Download and install» before a launch switches a switched-off mod on, not only downloads.** When a mod's code needs a library from another mod that sits in the profile switched off (MCM for Performance Optimizer, say), the button used to leave it alone and then say «Installed — but not everything». It now switches that mod on, together with everything it needs itself.
+- 🐛 **«Update all» no longer puts an empty stub in place of a mod.** A profile of a big mod pack (TAOM) holds a «ButterLib» with no files of its own: another mod of the pack does its job. The launcher took that folder for a newer ButterLib and offered it as an update in other profiles. After the update ButterLib, and every mod that needs it, stopped loading. A folder that lacks the mod's own libraries is now offered neither as an update nor under «Add existing».
+- 🏷️ **The «Installed — but not everything» box names the missing mod properly.** When the reference gave a name that looked like another mod's id, the box showed it and it was unclear what was missing — «Alliance.Wargs» in place of «TAOM.Dependencies». In that case the box now shows the id written in the mod's files.
+- 🔓 **A mod put into a profile by hand is no longer blocked by Windows.** Unpack a mod archive with Explorer and Windows marks its DLLs as «downloaded from the internet», and the game refuses to load them. The launcher cleared that mark only when it installed the mod itself; about a mod placed by hand it only said «blocked by Windows». The mark is now cleared before every launch of the game, without asking. The mod's own files are not changed.
+- 🖱️ **The launcher closes the game's «Mod change detected» box itself.** Recent game versions show a box with a single «OK» button when the set of mods has changed, and wait until it is pressed. The launcher now presses «OK» itself and the game goes on loading. The game's box about a mod that failed to load («The game cannot continue») is left alone: it is there to be read.
+- 🪟 **The game's window no longer hides under the launcher.** After the launcher pressed the «Mod change detected» box away, a game in windowed mode opened behind the launcher's window and had to be found in the taskbar. The launcher now brings the game's window to the front. If you have gone to another program in the meantime, you are not pulled out of it.
+- ⚡ **The launcher no longer freezes after the game closes.** Every time the game exited, the launcher read all profiles again and stopped answering clicks for a second or two — the more profiles, the longer. It was mistaking its own clean-up of mods in the game folder for somebody else's edit. That needless re-read is gone.
+- 🔎 **The crash report names the exception itself.** When the game died on the mods' code while still loading, the report had only the code 0xe0434352 and a pointer to a hundred-megabyte dump. Windows records the error type and the call stack at that moment — the launcher now puts that record into the report.
+- 🐛 **The game's logs are attached to the crash report again.** After an ordinary game launch the report said «the engine left no log», although the logs were there: the launcher looked for them in a folder that had already been taken away by then. The logs reached the report only after a shader build.
+- 🔎 **The crash report notices a mod that is already inside another mod.** This happens with Battle Mini Map: install it separately while RTS Camera Universal, which has its own mini map, is in the profile, and the game ends up with two different builds of the same code. It then dies while loading, every launch. The launcher checks for this before every launch. If the game dies before the main menu, the report names the extra mod and advises switching it off, and before the next launch the launcher offers to «Switch off» it.
+- 🔎 **The crash report names several new mods instead of saying nothing.** It used to say «started after X was switched on» only when exactly one mod had been added since the last launch that worked. With two to five it said «the cause could not be determined». Now it lists them all and advises switching them off one at a time.
+- 🐛 **The report no longer calls a .NET exception «not a managed exception».** When Windows recorded code 0xe0434352, the report now says the game died on the mods' code while loading them. It no longer says «the same address, so it is reproducible» for this code: every such exception has the same address.
+- 🔎 **Four new crash rules.** The report now recognises: a save that will not load because of an item without a category (left over from a removed item mod); a crash on the map after moving a save to 1.5.x, when a hero's link to their party is empty; a crash when a mod brought a dead hero back to life; a crash in battle when a mod's battle logic lacks the "shoot from the cliff" order.
+
+**Installing mods and downloads**
+
+- 🐛 **If the game or an antivirus held a mod's file while a new build was installed over the old one and you then declined it, the mod is no longer left without its code.**
+- 🐛 **A failure on one of several mods in an archive no longer leaves copies of the earlier mods' old files in the vault.**
+- 🐛 **Declining a build while an update check is running no longer deletes the files that were just installed.**
+- 🐛 **A mod from a direct, GitHub or ModDB link no longer freezes the window while unpacking, and an archive with several mods no longer hangs the launcher.**
+- 🐛 **"Our mods" and "Use the one already here".** Declining at the compatibility check brings the previous copy back.
+- 🐛 **Workshop mods.** The window names the reason — Steam is busy, the account does not own the game, not signed in; "already in the profile" is no longer shown as an error.
+- 🐛 **Cancel during a dependency download stops everything.** No further "download this too?" question and no "dependencies are missing" line.
+- 🐛 **A multi-connection download stopped at its very start resumes on several connections instead of restarting on one.**
+- 🐛 **A stale download map can no longer produce a "finished" file full of nothing.**
+- 🐛 **A pack no longer asks for a Nexus sign-in for a mod that will come from the Workshop when you are signed into Steam (and the other way round).**
+- 🐛 **A translation whose archive has no variant for your mods no longer ends as "Done".**
+- 🐛 **Installing a translation into a large mod no longer stalls the window at the end.**
+- 🐛 **Downloads through the built-in browser (free Nexus, ModDB) check disk space up front and say so when the disk is full.**
+- 🐛 **Your personal Nexus file link no longer goes into the browser log and the download window in full.**
+- 🐛 **When a mod's folder cannot be created, the launcher says "the install did not finish" rather than "could not open the archive".**
+- 🐛 **A single failed start of the built-in browser no longer breaks downloads, the Nexus sign-in and the journal reader until a restart.**
+- 🐛 **The launcher no longer leaves a key file in the Windows profile on every start.**
+- 🐛 **"Keep the one I have".** The mod keeps its real version in the list and the declined version is still offered as an update.
+
+**Mod updates**
+
+- 🐛 **Updating a mod while a file in its folder is in use (antivirus, an open folder) no longer deletes the installed copy — the mod stays as it was.**
+- 🐛 **The update check can no longer wipe a mod's previous copy while an update, a rollback or an install is running.**
+- 🐛 **"1.2.3" and "1.2.3.0" are the same build.** No more updates to what is already installed, and no "this looks older" about the same number.
+- 🐛 **Rolling back an update while a mod file is in use breaks nothing.** It either restores the previous version whole or leaves everything as it is.
+- 🐛 **The build date in the updates window reads the same whatever calendar the system uses.**
+- 🐛 **An update that failed while writing files (no room, a file in use) now shows in History.**
+- 🐛 **After a cancelled or failed update the mod no longer offers to "roll back" to the version it is already on.**
+- 🐛 **"Roll back and don't offer it again" now also works for updates with no version number ("a newer file").**
+- 🐛 **Rolling back a large mod (500 MB and up) is now instant and needs no free space the size of the mod.**
+- 🐛 **"Check now" no longer gets stuck on "checking…".**
+- 🐛 **After rolling back a Steam Workshop update it is offered again, unless you asked not to be offered it.**
+
+**Profiles, load order, packs**
+
+- 🐛 **Mods whose files are away (a pack vault on a disconnected disk) no longer swap places in the load order on every save — the pack does not come back in reverse.**
+- 🐛 **«Switch off these N» after a crash is remembered as your decision.** The pre-launch check does not offer to switch those mods back on.
+- 🐛 **Cancel in the mods window brings back the red stripes and the «Switch off these N» notice, not only the ticks.**
+- 🐛 **The declined-version mark on a mod row hides when a newer update is found and returns when it is gone.**
+- 🐛 **Archive folder.** A damaged archive list is no longer overwritten — a copy of it is put aside first.
+- 🐛 **A damaged pack file is no longer copied into your packs folder every time you try to open it.**
+- 🐛 **Copies of profiles.json in Profiles\_history are named by the ordinary date on any Windows (Arabic and Thai systems showed 1448 and 2569).**
+- 🐛 **The pack install window no longer says «Nexus does not accept the API key» when Nexus simply did not answer.**
+- 🐛 **A pack that names a mod twice opens; the reason a pack could not be opened is written to the launcher log.**
+- 🐛 **After a cancelled pack install the mod row no longer stays on «Downloading…», and the reason (no Nexus sign-in) stays on screen.**
+- 🐛 **A pack translation that is a mod of its own is switched on right after its mod, even when its id differs from the one the pack author wrote.**
+- 🐛 **Profile transfer to another game.** The profile is no longer lost if you changed the profile list or a mod install finished while it was copying.
+- 🐛 **The mod list notices a mod's bin folder renamed or deleted by hand, and a mod whose name merely begins like one of the launcher's helper modules.**
+- 🐛 **Pack editor.** A link check still running when another project is opened no longer marks that project's links alive.
+- 🐛 **Pack editor.** The «needs attention» mark and the count above the list update right after an edit.
+- 🐛 **A profile clone is no longer lost when the profile list was rebuilt while its mods and saves were being copied.**
+- 🐛 **The number beside "Will launch" on the main screen updates right after the mod list is edited.**
+
+**The reference and the mod card**
+
+- 🐛 **Mod clashes are now shown for mods whose folder is named differently from their reference entry (e.g. "Europe 1700"): the mark in the mod list, the mod card and the pre-launch check used to stay silent about such pairs.**
+- 🐛 **The launcher no longer says in red "needs mod X, which is not enabled" when that mod is enabled under another of its ids (Empires of Europe 1700: Europe1700 / EoE1700).**
+- 🐛 **Installing from the Steam Workshop now takes the mod's own page rather than a look-alike matched by name when the reference knows both.**
+- 🐛 **Mod card.** In "Players also install" the button now shows that a mod is already on the install list, and stops showing it once the list has run or been cancelled.
+- 🐛 **When a mod's files are replaced by hand over the old ones, the "will it load on your game" check reads the new files at once — it used to keep answering about the previous build until the launcher was restarted.**
+- 🐛 **The mod-against-game check no longer skips a mod's helper library for the rest of the session when a mod file was held by another program at the moment of the check.**
+- 🐛 **A downloaded reference is no longer lost with "download failed" when the launcher happened to be reading the old one at the moment of replacement.**
+- 🐛 **When the reference is briefly held by another program (antivirus, backup), the launcher no longer offers to delete it as damaged and no longer freezes for tens of seconds.**
+
+**Launching the game and crashes**
+
+- 🐛 **Crash report.** A game started again right after a crash no longer inherits the previous run's evidence — a session that closed normally does not get a crash window about the earlier crash, and a new crash is not explained by the old one.
+- 🐛 **Desktop shortcut.** Pressing the shortcut again while the launcher is still preparing the first launch (waiting for Steam, for example) no longer starts a second game beside the first.
+- 🐛 **A stale shader cache inside a mod you linked in from another drive yourself is no longer deleted silently — the launcher asks, as it does for your other mods.**
+- 🐛 **"Cancel" at a question before the launch no longer writes another game version's graphics and key bindings into this version's settings (when Documents is in OneDrive).**
+- 🐛 **The crash report names a library of the wrong build (Harmony for another game branch, for example) when the pre-launch check warned about it and you launched anyway.**
+- 🐛 **After "Cancel" at the mods' shader cache question the status line says the launch was cancelled.**
+
+**Shaders and the graphics card**
+
+- 🐛 **“Fetch the missing parts” in the check before a shader build now really downloads them.** It used to say “Shader build cancelled”, download nothing, and then start the download out of nowhere after the next game launch.
+- 🐛 **Stop pressed in the pause between two stages of a shader build now stops the build at once.** The game used to be started one more time, and stopping took up to five minutes.
+- 🐛 **After the first shader build the launcher no longer offers to “restore the shader quality” to a value the cache was not built at: it remembers the quality the game actually ran with during the build.**
+- 🐛 **“Graphics card switched to …” is no longer shown when the game's settings file is read-only and the card could not be switched.**
+- 🐛 **A shader build can no longer be started twice by pressing the button again while the launcher is still asking its questions; a game started in the meantime stops the build from starting.**
+- 🐛 **When a shader build walks the whole list and finds the cache already complete, the shaders are marked as built right away — the Build button and the question at launch go away without reselecting the profile.**
+- 🐛 **When the game could not be started for a shader build, the launcher no longer keeps watching the desktop's windows for nothing until it is closed.**
+- 🐛 **A shortcut or "Launch the game" pressed during a shader build no longer starts a game on top of the build.**
+
+**Auto-tests**
+
+- 🐛 **Auto-tests.** “Compare with” now finds earlier runs of the same check — the list used to be always empty.
+- 🐛 **Auto-tests.** A damaged result file no longer closes the launcher at the end of a run.
+- 🐛 **Auto-tests.** “Stop” pressed right after “Run” is no longer lost — the game does not start.
+- 🐛 **Auto-tests.** Closing the “My test” window while it is being saved no longer crashes the launcher; a second press on “Run” no longer starts a second run.
+- 🐛 **Auto-tests.** The key’s last day and the run dates are shown correctly whatever calendar Windows is set to.
+- 🐛 **Auto-tests.** With the launcher in English, the “Who is to blame” card no longer starts with “İ” under Turkish Windows formats.
+
+**Launcher data and start-up**
+
+- 🐛 **"Change path…" on a game no longer loses its profiles.** The profiles, their mods, saves, settings and built shaders follow the game to its new folder.
+- 🐛 **A launcher started right after it was closed opens again instead of vanishing without a window.**
+- 🐛 **Switching the data store in Settings no longer overwrites the chosen store's own settings — its Steam and Nexus sign-in, built shaders and last profile stay its own.**
+- 🐛 **The pack editor keeps its skin, zoom, window place and recent projects even with the launcher open beside it.**
+- 🐛 **Settings are saved even when the file is held for a moment by an antivirus or OneDrive.**
+- 🐛 **A cancelled store move from Settings waits until the data is back in place; if it cannot be put back, both folders are named.**
+- 🐛 **"Copy and remove".** The mod stays on if even one save could not be copied.
+- 🐛 **A cancelled restore from a backup no longer claims that part of the files was already replaced — a cancel changes nothing.**
+- 🐛 **The reason a folder link could not be made is readable on a non-English Windows.**
+- 🐛 **After moving the data to another disk the game can write its crash dump again in a profile without Crash Doctor.**
+- 🐛 **A backup restored into another copy of the launcher no longer marks that copy's data as somebody else's.**
+
+**Journal, action history, launcher updates**
+
+- 🐛 **The action history no longer loses entries.** If a mod was being installed or updated while the launcher was reading the profile's history, that action's entry was dropped, and the way to undo it went with it.
+- 🐛 **The journal opens even when an issue's mod table has empty fields.** One such field used to stop the journal window from opening at all.
+- 🐛 **“Print” and “Read” keep your page.** On an open issue they used to jump back to the page it was opened at, and the place was lost.
+- 🐛 **The “unread” dot on the journal card does not come back** when you open an older issue after the new one.
+- 🐛 **“Check for new issues” in the middle of reading no longer closes the issue**, and “Read”, “Print”, “Save as…” work when an issue in your language arrives after the check.
+- 🐛 **“Save as…” in the journal no longer freezes the window** while the chosen disk wakes up; the download bar stays when you start downloading another issue.
+- 🐛 **History: rolling back an update or removing a translation no longer marks the mod's install “taken back afterwards”.** Only the line that was really undone is shown as undone.
+- 🐛 **The “Launcher version” window no longer offers the build that is already running** (release 2.5.0 was listed beside itself as 2.5.0.0).
+- 🐛 **Going back to the stable line keeps that build's archive** — it used to be deleted at once, and the quick way back was gone.
+- 🐛 **A dropped connection at the end of a GitHub update is no longer called “the file may have been replaced”** — the launcher says the update did not download and can be tried again.
+
+**Windows and texts**
+
+- 🐛 **The pack install question "the files for these mods are no longer on Nexus" lists the mods again — since late September it asked without naming any.**
+- 🐛 **The "mods are going into another profile" pill in the title bar can be clicked and opens the run; a click used to drag the window instead.**
+- 🐛 **Settings.** The "offer the missing parts of a mod set" tick saves at once; the choice could be lost when the window closed.
+- 🐛 **"Move the data out of OneDrive".** While the move runs, the status line says how many gigabytes are going where.
+- 🐛 **Enter confirms in the name boxes (new profile, rename, launch arguments).**
+- 🐛 **"Add an installed mod".** The note about mods already in the profile no longer sits on top of the heading.
+- 🐛 **The "switch off the suspect mods" button after a crash looks like every other launcher button on any skin.**
+- 🐛 **The folded skin menu shows which skin is on.**
 
 ## 2.5.0
 
